@@ -1,0 +1,10 @@
+.venv/
+.omx/
+.pytest_cache/
+__pycache__/
+*.pyc
+.DS_Store
+src/*.egg-info/
+src/**/*.egg-info/
+eval_data/reports/*.json
+eval_data/reports/*.jsonl

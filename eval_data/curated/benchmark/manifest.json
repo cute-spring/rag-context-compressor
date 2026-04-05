@@ -1,0 +1,52 @@
+{
+  "hotpotqa_count": 300,
+  "financebench_count": 150,
+  "boolq_count": 200,
+  "scanned_hotpotqa_count": 7405,
+  "scanned_financebench_count": 150,
+  "scanned_boolq_count": 9427,
+  "regression_hotpotqa_count": 50,
+  "regression_financebench_count": 50,
+  "regression_boolq_count": 50,
+  "mixed_regression_count": 150,
+  "mixed_benchmark_count": 650,
+  "sources": {
+    "hotpotqa": {
+      "repo_id": "hotpotqa/hotpot_qa",
+      "config": "fullwiki",
+      "split": "validation",
+      "revision": "1908d6afbbead072334abe2965f91bd2709910ab",
+      "sample_strategy": "full-stream-stable-stratified",
+      "content_hash": "6dd1344eb326f3b8f13dbbe1b1d0961f8dc85f69f4aadbe9ca8fef8886d8fb4c"
+    },
+    "financebench": {
+      "repo_id": "PatronusAI/financebench",
+      "config": "",
+      "split": "train",
+      "revision": "e04404e3a97f69f79c14d42f24981a1c9c3bcd18",
+      "sample_strategy": "full-split-stable-sample",
+      "content_hash": "ae62cc85b21be7a8d84286469f0c20224ba0bb5e521dfae0ddb739ecf4767201"
+    },
+    "boolq": {
+      "repo_id": "super_glue",
+      "config": "boolq",
+      "split": "train",
+      "revision": "3de24cf8022e94f4ee4b9d55a6f539891524d646",
+      "sample_strategy": "full-stream-stable-sample",
+      "content_hash": "6c0d576cb47d00289552a1c535672f08ecfeadb9674390eeb074900826246860"
+    }
+  },
+  "outputs": {
+    "normalized_hotpotqa": "eval_data/normalized/hotpotqa-validation-300.jsonl",
+    "normalized_financebench": "eval_data/normalized/financebench-train-150.jsonl",
+    "normalized_boolq": "eval_data/normalized/boolq-train-200.jsonl",
+    "regression_hotpotqa": "eval_data/curated/regression/hotpotqa-regression-expanded-50.jsonl",
+    "regression_financebench": "eval_data/curated/regression/financebench-regression-expanded-50.jsonl",
+    "regression_boolq": "eval_data/curated/regression/boolq-regression-expanded-50.jsonl",
+    "regression_mixed": "eval_data/curated/regression/mixed-regression-expanded-150.jsonl",
+    "benchmark_hotpotqa": "eval_data/curated/benchmark/hotpotqa-benchmark-300.jsonl",
+    "benchmark_financebench": "eval_data/curated/benchmark/financebench-benchmark-150.jsonl",
+    "benchmark_boolq": "eval_data/curated/benchmark/boolq-benchmark-200.jsonl",
+    "benchmark_mixed": "eval_data/curated/benchmark/mixed-benchmark-650.jsonl"
+  }
+}
