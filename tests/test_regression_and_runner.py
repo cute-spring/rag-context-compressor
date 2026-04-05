@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 from rag_context_compressor.datasets import build_regression_subset, load_jsonl_dataset
 from rag_context_compressor.eval import PredictionRecord, build_evaluation_report
@@ -23,9 +24,8 @@ def test_build_regression_subset(tmp_path):
 
 
 def test_build_evaluation_report():
-    samples = load_jsonl_dataset(
-        "/Users/gavinzhang/ws-ai-recharge-2026/claude-code/rag-context-compressor/eval_data/normalized/demo-smoke.jsonl"
-    )
+    sample_file = Path(__file__).resolve().parents[1] / "eval_data" / "normalized" / "demo-smoke.jsonl"
+    samples = load_jsonl_dataset(sample_file)
     predictions = [
         PredictionRecord(
             sample_id="sample-001",
