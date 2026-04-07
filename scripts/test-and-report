@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+OUT_DIR="${1:-$ROOT/eval_data/reports/latest}"
+RERANK_HOST="${RERANK_HOST:-127.0.0.1}"
+RERANK_PORT="${RERANK_PORT:-8009}"
+PYTHON_BIN="${PYTHON_BIN:-$ROOT/.venv/bin/python}"
+PYTEST_BIN="${PYTEST_BIN:-$ROOT/.venv/bin/pytest}"
+
+cleanup() {
+  if [[ -n "${RERANK_PID:-}" ]] && kill -0 "$RERANK_PID" 2>/dev/null; then
+    kill "$RERANK_PID" 2>/dev/null || true
+    wait "$RERANK_PID" 2>/dev/null || true
+  fi
+}
+trap cleanup EXIT
+
+if ! command -v "$PYTHON_BIN" >/dev/null 2>&1; then
+  echo "python not found: $PYTHON_BIN" >&2
+  exit 1
+fi
+
+if [[ ! -x "$PYTEST_BIN" ]]; then
+  echo "pytest not found: $PYTEST_BIN" >&2
+  exit 1
+fi
+
+"$PYTHON_BIN" "$ROOT/scripts/mock_rerank_server.py" --host "$RERANK_HOST" --port "$RERANK_PORT" >/tmp/rag-context-compressor-mock-rerank.log 2>&1 &
+RERANK_PID=$!
+
+for _ in {1..50}; do
+  if "$PYTHON_BIN" - <<PY >/dev/null 2>&1
+import json
+from urllib import request
+
+req = request.Request(
+    "http://$RERANK_HOST:$RERANK_PORT/rerank",
+    data=json.dumps({"query": "health", "documents": ["ok", "fine"]}).encode("utf-8"),
+    headers={"Content-Type": "application/json"},
+    method="POST",
+)
+with request.urlopen(req, timeout=2) as response:
+    payload = json.loads(response.read().decode("utf-8"))
+    assert payload["results"]
+PY
+  then
+    break
+  fi
+  sleep 0.1
+done
+
+"$PYTEST_BIN" -q
+
+if [[ -z "${OPENROUTER_API_KEY:-}" || -z "${DEEPSEEK_API_KEY:-}" ]]; then
+  echo "OPENROUTER_API_KEY or DEEPSEEK_API_KEY is missing; skipping report generation." >&2
+  exit 0
+fi
+
+exec "$ROOT/scripts/report" "$OUT_DIR"

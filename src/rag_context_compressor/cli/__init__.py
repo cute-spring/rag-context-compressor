@@ -1,2 +1,2 @@
-"""CLI entry points for evaluation workflows."""
+"""Command line entrypoints for the rebuilt evaluation workflow."""
 

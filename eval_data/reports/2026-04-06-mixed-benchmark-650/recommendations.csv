@@ -1,0 +1,2 @@
+kind,query_id,query,is_two_pass,decision,is_good_enough,needs_adjustment,adjustment_summary,overall_score,initial_overall_score,score_delta,provider,model,item_index,dimension,status,issue,suggested_adjustment,target_parameters,expected_effect,parameter,direction,suggestion,rationale,priority,confidence
+case,sample-001,Who can apply for the reimbursement?,True,keep,True,False,,10.0,1.0,9.0,,,,,,,,,,,,,,,

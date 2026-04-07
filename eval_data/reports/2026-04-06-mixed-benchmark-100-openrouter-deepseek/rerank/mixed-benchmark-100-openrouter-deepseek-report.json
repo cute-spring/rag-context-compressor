@@ -1,0 +1,7 @@
+{
+  "dataset_name": "mixed-benchmark-100",
+  "run_prefix": "mixed-benchmark-100-openrouter-deepseek",
+  "sample_count": 100,
+  "rerank_provider": "openrouter",
+  "rerank_base_url": "https://openrouter.ai/api/v1"
+}

@@ -1,6 +1,3 @@
-"""Python-first evaluation and context compression toolkit."""
+"""Rebuild-in-progress package for the new core-window pipeline."""
 
-__all__ = [
-    "datasets",
-    "eval",
-]
+__all__: list[str] = []

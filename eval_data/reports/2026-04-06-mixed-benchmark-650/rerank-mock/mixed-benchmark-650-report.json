@@ -1,0 +1,6 @@
+{
+  "dataset_name": "mixed-benchmark-650",
+  "run_prefix": "mixed-benchmark-650",
+  "sample_count": 650,
+  "rerank_base_url": "http://127.0.0.1:8011"
+}

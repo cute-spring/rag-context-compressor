@@ -20,6 +20,7 @@ eval_data/
 - 保存已经转换成统一 schema 的 JSONL 文件
 - 推荐一个样本一行
 - 当前仓库内置了一个最小示例文件：`normalized/demo-smoke.jsonl`
+- 参考接入 demo 也提供了一个最小候选集合：`normalized/candidates-smoke.jsonl`
 
 ## `curated/`
 

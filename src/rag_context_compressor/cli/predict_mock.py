@@ -1,35 +1,29 @@
+"""Generate mock predictions for quick evaluation smoke tests."""
+
 from __future__ import annotations
 
 import argparse
+import json
 
-from rag_context_compressor.pipeline.mock import run_mock_pipeline_from_jsonl
-
-
-def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(
-        description="Generate heuristic baseline predictions from normalized JSONL samples."
-    )
-    parser.add_argument("--samples", required=True, help="Path to normalized JSONL samples.")
-    parser.add_argument("--output", required=True, help="Path to predictions JSONL output.")
-    parser.add_argument(
-        "--rerank-base-url",
-        default=None,
-        help="Optional external rerank REST service base URL, for example http://127.0.0.1:8009.",
-    )
-    return parser
+from ._shared import build_predictions, load_jsonl, write_jsonl
 
 
 def main(argv: list[str] | None = None) -> int:
-    args = build_parser().parse_args(argv)
-    from rag_context_compressor.pipeline.mock import MockPipelineConfig
+    parser = argparse.ArgumentParser(prog="rag-predict-mock")
+    parser.add_argument("--samples", required=True)
+    parser.add_argument("--output", required=True)
+    parser.add_argument("--route-policy", default="quality")
+    args = parser.parse_args(argv)
 
-    run_mock_pipeline_from_jsonl(
-        args.samples,
-        args.output,
-        config=MockPipelineConfig(rerank_base_url=args.rerank_base_url),
-    )
+    samples = load_jsonl(args.samples)
+    predictions = build_predictions(samples)
+    for row in predictions:
+        row["route_policy"] = args.route_policy
+    write_jsonl(args.output, predictions)
+    print(json.dumps({"samples": len(predictions), "output": args.output}, ensure_ascii=False))
     return 0
 
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

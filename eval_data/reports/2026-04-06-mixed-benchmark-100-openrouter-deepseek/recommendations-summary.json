@@ -1,0 +1,185 @@
+{
+  "case_count": 100,
+  "good_enough_count": 78,
+  "needs_adjustment_count": 22,
+  "decision_counts": {
+    "tune": 22,
+    "keep": 78
+  },
+  "average_final_score": 8.18,
+  "average_score_delta": 3.18,
+  "dimension_counts": {
+    "coverage:needs_adjustment": 25,
+    "threshold_tuning:needs_adjustment": 14,
+    "compression_quality:needs_adjustment": 10,
+    "noise_reduction:needs_adjustment": 10,
+    "faithfulness:ok": 81,
+    "compression_quality:ok": 77,
+    "coverage:ok": 75,
+    "noise_reduction:ok": 74,
+    "neighbor_expansion:needs_adjustment": 4,
+    "threshold_tuning:ok": 10,
+    "neighbor_expansion:ok": 9
+  },
+  "parameter_counts": {
+    "relevance_threshold:decrease": 23,
+    "neighbor_window:increase": 18,
+    "relevance_threshold:increase": 8,
+    "relevance_threshold:keep": 57,
+    "window_cap:keep": 4,
+    "window_cap:increase": 3,
+    "keep_neighbor_bias:increase": 1,
+    "neighbor_window:keep": 7,
+    "neighbor_window:decrease": 1
+  },
+  "dimension_priority_counts": {
+    "high": 31,
+    "medium": 22,
+    "low": 336
+  },
+  "parameter_priority_counts": {
+    "high": 18,
+    "medium": 22,
+    "low": 82
+  },
+  "dimension_summary": [
+    {
+      "dimension": "coverage",
+      "case_count": 100,
+      "needs_adjustment_count": 25,
+      "ok_count": 75,
+      "average_score": 8.18,
+      "top_issue": "none",
+      "top_adjustment": "none",
+      "top_priority": "low",
+      "target_parameters": [
+        "relevance_threshold",
+        "neighbor_window",
+        "window_cap"
+      ]
+    },
+    {
+      "dimension": "threshold_tuning",
+      "case_count": 24,
+      "needs_adjustment_count": 14,
+      "ok_count": 10,
+      "average_score": 6.708333333333333,
+      "top_issue": "none",
+      "top_adjustment": "none",
+      "top_priority": "high",
+      "target_parameters": [
+        "relevance_threshold",
+        "neighbor_window",
+        "window_cap"
+      ]
+    },
+    {
+      "dimension": "compression_quality",
+      "case_count": 87,
+      "needs_adjustment_count": 10,
+      "ok_count": 77,
+      "average_score": 8.333333333333334,
+      "top_issue": "none",
+      "top_adjustment": "none",
+      "top_priority": "low",
+      "target_parameters": [
+        "window_cap",
+        "keep_neighbor_bias",
+        "neighbor_window",
+        "relevance_threshold",
+        "compression_mode",
+        "compression_quality"
+      ]
+    },
+    {
+      "dimension": "noise_reduction",
+      "case_count": 84,
+      "needs_adjustment_count": 10,
+      "ok_count": 74,
+      "average_score": 8.583333333333334,
+      "top_issue": "none",
+      "top_adjustment": "none",
+      "top_priority": "low",
+      "target_parameters": [
+        "relevance_threshold",
+        "neighbor_window",
+        "window_cap",
+        "keep_neighbor_bias",
+        "compression_quality"
+      ]
+    },
+    {
+      "dimension": "neighbor_expansion",
+      "case_count": 13,
+      "needs_adjustment_count": 4,
+      "ok_count": 9,
+      "average_score": 7.384615384615385,
+      "top_issue": "none",
+      "top_adjustment": "none",
+      "top_priority": "low",
+      "target_parameters": [
+        "neighbor_window",
+        "keep_neighbor_bias",
+        "window_cap",
+        "relevance_threshold"
+      ]
+    },
+    {
+      "dimension": "faithfulness",
+      "case_count": 81,
+      "needs_adjustment_count": 0,
+      "ok_count": 81,
+      "average_score": 8.666666666666666,
+      "top_issue": "none",
+      "top_adjustment": "none",
+      "top_priority": "low",
+      "target_parameters": [
+        "relevance_threshold",
+        "neighbor_window",
+        "window_cap"
+      ]
+    }
+  ],
+  "parameter_summary": [
+    {
+      "parameter": "relevance_threshold",
+      "case_count": 88,
+      "increase_count": 8,
+      "decrease_count": 23,
+      "keep_count": 57,
+      "average_score": 8.090909090909092,
+      "top_suggestion": "maintain at 0.6",
+      "top_priority": "low"
+    },
+    {
+      "parameter": "neighbor_window",
+      "case_count": 26,
+      "increase_count": 18,
+      "decrease_count": 1,
+      "keep_count": 7,
+      "average_score": 6.538461538461538,
+      "top_suggestion": "Expand neighbor context around high-scoring passages",
+      "top_priority": "medium"
+    },
+    {
+      "parameter": "window_cap",
+      "case_count": 7,
+      "increase_count": 3,
+      "decrease_count": 0,
+      "keep_count": 4,
+      "average_score": 4.714285714285714,
+      "top_suggestion": "Maintain current window_cap of 8",
+      "top_priority": "low"
+    },
+    {
+      "parameter": "keep_neighbor_bias",
+      "case_count": 1,
+      "increase_count": 1,
+      "decrease_count": 0,
+      "keep_count": 0,
+      "average_score": 5.0,
+      "top_suggestion": "Adjust from 'balanced' to 'aggressive' for neighbor expansion.",
+      "top_priority": "medium"
+    }
+  ]
+}
